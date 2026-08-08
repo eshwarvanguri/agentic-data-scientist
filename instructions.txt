@@ -1,0 +1,87 @@
+================================================================================
+          AGENTIC DATA SCIENTIST — VS CODE RUN & SETUP INSTRUCTIONS
+================================================================================
+
+PREREQUISITES:
+- Visual Studio Code (VS Code) installed
+- Python 3.10+ installed
+- Node.js 18+ & npm installed
+- Git installed
+- Docker Desktop (Optional, for Docker Compose deployment)
+
+--------------------------------------------------------------------------------
+METHOD 1: RUNNING LOCALLY IN VS CODE (RECOMMENDED FOR DEVELOPMENT)
+--------------------------------------------------------------------------------
+
+STEP 1: OPEN PROJECT IN VS CODE
+1. Open VS Code.
+2. Go to File -> Open Folder...
+3. Select the folder:
+   C:\Users\hp\.gemini\antigravity\scratch\agentic_data_scientist
+
+STEP 2: RUN THE BACKEND (FASTAPI)
+1. Open a new Terminal in VS Code (Ctrl + ~ or Terminal -> New Terminal).
+2. Navigate to the backend directory:
+   cd backend
+
+3. Activate the virtual environment (created automatically):
+   - On Windows PowerShell:
+     .\venv\Scripts\Activate.ps1
+   - On Command Prompt (cmd):
+     venv\Scripts\activate.bat
+   - On Linux/macOS Bash:
+     source venv/bin/activate
+
+4. Seed the sample database (if not already seeded):
+   python sample_datasets/seed_db.py
+
+5. Start the FastAPI backend server:
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+6. Verify backend is running:
+   - REST API Docs: http://localhost:8000/docs
+   - Health Check: http://localhost:8000/
+
+STEP 3: RUN THE FRONTEND (REACT + VITE)
+1. Open a SECOND Terminal tab in VS Code (click the '+' icon in the terminal panel).
+2. Navigate to the frontend directory:
+   cd frontend
+
+3. Install frontend dependencies (first time only):
+   npm install
+
+4. Start the Vite dev server:
+   npm run dev
+
+5. Open your web browser and navigate to:
+   http://localhost:3000
+
+--------------------------------------------------------------------------------
+METHOD 2: RUNNING WITH DOCKER COMPOSE IN VS CODE
+--------------------------------------------------------------------------------
+
+If you have Docker Desktop and the "Docker" VS Code extension installed:
+
+1. Open VS Code Terminal in the root folder (`agentic_data_scientist`).
+2. Run:
+   docker-compose up --build
+
+3. Access services:
+   - React Dashboard: http://localhost:3000
+   - FastAPI Backend: http://localhost:8000
+   - MLflow UI:        http://localhost:5000
+   - PostgreSQL DB:   localhost:5432
+
+--------------------------------------------------------------------------------
+GITHUB PUSH INSTRUCTIONS
+--------------------------------------------------------------------------------
+
+To push this repository to your GitHub account:
+
+1. Create a new repository on GitHub (e.g. named 'agentic-data-scientist').
+2. In VS Code Terminal, run:
+   git remote add origin https://github.com/YOUR_GITHUB_USERNAME/agentic-data-scientist.git
+   git branch -M main
+   git push -u origin main
+
+================================================================================
